@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechnoVision - Blog & Karir</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    :root {
+      --primary-color: #5568e8;
+      --gradient-start: #8a8ce8;
+      --gradient-end: #644dc3;
+      --text-color: #333;
+      --accent-color: #6b78ff;
+      --bg-light: #ffffff;
+      --bg-gray: #f9f9fb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-color);
+    }
+
+    header {
+      padding: 1.2rem 2rem;
+      background: var(--bg-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .container {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-grid, .career-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--bg-gray);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+      color: var(--accent-color);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--bg-gray);
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <img src="TechnoVision.png" style="width: 25px;" alt="">
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">TechnoVision</span>
+                </div>
+    <nav>
+      <a href="#blog">Blog</a>
+      <a href="#karir">Karir</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">TechnoVision</h1>
+            <p class="text-3xl md:text-5xl font-bold mb-6 fade-in">Solutions</p>
+    <p class="text-xl md:text-2xl mb-8 fade-in">Menginspirasi dunia lewat teknologi inovatif dan solusi masa depan.</p>
+  </section>
+
+  <div class="container">
+    <section class="section" id="blog">
+      <h2>Blog Teknologi</h2>
+      <div class="blog-grid">
+        <div class="card">
+          <h3>5 Tren Teknologi 2025</h3>
+          <p>Mulai dari AI generatif hingga komputasi kuantum, inilah teknologi yang akan mendominasi.</p>
+        </div>
+        <div class="card">
+          <h3>Mengapa Desain UI Penting</h3>
+          <p>UI bukan hanya soal tampilan. Ini soal pengalaman pengguna yang luar biasa.</p>
+        </div>
+        <div class="card">
+          <h3>Tips Memulai Startup Teknologi</h3>
+          <p>Langkah-langkah praktis untuk memulai bisnis teknologi dari nol.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="karir">
+      <h2>Kesempatan Karir</h2>
+      <div class="career-grid">
+        <div class="card">
+          <h3>Frontend Developer</h3>
+          <p>Bergabunglah dalam tim desain kami untuk membangun antarmuka web yang modern dan cepat.</p>
+        </div>
+        <div class="card">
+          <h3>Data Analyst</h3>
+          <p>Cari insight penting dari data untuk mendorong keputusan strategis perusahaan.</p>
+        </div>
+        <div class="card">
+          <h3>IT Support</h3>
+          <p>Dukung operasional internal kami dengan keahlian teknis dan solusi cepat tanggap.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+   <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                          <a href="index.html"></a>  <img src="TechnoVision.png" style="width: 25px;" alt=""></a>
+                        </div>
+                        <a href="index.html"></a><span class="text-xl font-bold">TechnoVision</span></a>
+                    </div>
+                    <p class="text-gray-400 mb-4">Inovasi teknologi untuk masa depan yang lebih baik</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://www.instagram.com/bkp.company_ofc/" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Layanan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Pengembangan Software</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cloud Solutions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Data Analytics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cybersecurity</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Perusahaan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="blog&karir.html" class="hover:text-white transition-colors">Karir</a></li>
+                        <li><a href="blog&karir.html" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="pressrelease.html" class="hover:text-white transition-colors">Press Release</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Jl. Raya Citayam No.13</li>
+                        <li>Jakarta Pusat 10220</li>
+                        <li>+62 851 6556 9073</li>
+                        <li>info@technovision.co.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 TechnoVision Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

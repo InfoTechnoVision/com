@@ -247,15 +247,44 @@
       <span class="close-btn" onclick="toggleChat()">✖</span>
     </div>
     <div class="chat-body">
-      <p><strong>CS Fajar:</strong> Selamat Datang di Website TechnoVision! Ada yang perlu saya bantu?</p>
+      <p><strong>CS Fajar:</strong> Selamat Datang di Website TechnoVision! Jika anda memiliki pertanyaan seputar website atau teknologi terkait, bisa hubungi kami di Form Bawah ya! mohon maaf Pengiriman pesan dinonaktifkan sementara dikarenakan spam</p>
       <!-- Simulated chat -->
     </div>
-    <div class="chat-input">
-      <input type="text" placeholder="Ketik pesan..." disabled>
-      <button disabled>Kirim</button>
-    </div>
+     <div class="chat-input" style="display: flex; border-top: 1px solid #ccc;">
+    <input id="user-input" type="text" placeholder="Pengiriman pesan dinonaktifkan" style="flex: 1; border: none; padding: 10px; outline: none;">
+    <button onclick="sendMessage()" style="padding: 10px; background: #865bcc; color: white; border: none; cursor: pointer;">Kirim</button>
   </div>
+  </div>
+<script>
+function toggleChat() {
+  const box = document.getElementById("chat-box");
+  box.style.display = (box.style.display === "none") ? "flex" : "none";
+}
 
+function sendMessage() {
+  const input = document.getElementById("user-input");
+  const chatBody = document.getElementById("chat-body");
+  const message = input.value.trim();
+
+  if (message === "") return;
+
+  // Tambah pesan user
+  const userMsg = document.createElement("p");
+  userMsg.innerHTML = "<strong>Kamu:</strong> " + message;
+  chatBody.appendChild(userMsg);
+
+  // Simulasi balasan dari CS
+  const botMsg = document.createElement("p");
+  setTimeout(() => {
+    botMsg.innerHTML = "<strong>CS Fajar:</strong> Terima kasih, kami akan segera merespon.";
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }, 1000);
+
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+</script>
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed top-16 left-0 w-full bg-white shadow-lg z-40 hidden">
         <div class="flex flex-col space-y-4 p-4">
@@ -817,7 +846,7 @@
                         </div>
                         <div>
                             <h3 class="font-semibold text-gray-800 mb-2">Email</h3>
-                            <p class="text-gray-600">info@technovision.co.id<br>bkp.company@gmail.com</p>
+                            <p class="text-gray-600">info.technovisionsolutions@gmail.com<br>bkpcompany144@gmail.com</p>
                         </div>
                     </div>
                     
@@ -841,7 +870,7 @@
                             <a href="#" class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
                                 <i class="fab fa-twitter"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center text-white hover:bg-blue-900 transition-colors">
+                            <a href="https://www.facebook.com/MediHostAcc" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center text-white hover:bg-blue-900 transition-colors">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
                             <a href="https://www.instagram.com/bkp.company_ofc/" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
@@ -859,7 +888,7 @@
                                 <p class="text-xs text-gray-500">QR Code</p>
                             </div>
                         </div>
-                        <p class="text-sm text-gray-600 mt-3">www.technovision.co.id</p>
+                        <p class="text-sm text-gray-600 mt-3">https://infotechnovision.github.io/com/</p>
                     </div>
                 </div>
                 
@@ -869,20 +898,23 @@
       <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
         <div class="flex items-center">
           <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
-          <span class="text-sm text-yellow-800">Harap isi dengan detail dan tidak ada kesalahan dalam form</span>
+          <span class="text-sm text-yellow-800">Harap isi dengan detail dan tidak ada kesalahan nomor atau email dalam form, supaya kami bisa mengkontak balik</span>
         </div>
       </div>
 
-      <form action="kirim.php" method="POST" class="space-y-6">
+      <form class="space-y-6" action="https://formspree.io/f/meozlaol"
+  method="POST">
+  
         <div class="grid md:grid-cols-2 gap-6">
+            <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="nama@email.com">
+          </div>
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
             <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan nama lengkap">
           </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="nama@email.com">
-          </div>
+          
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -963,10 +995,10 @@
                 <div>
                     <h3 class="font-semibold mb-4">Perusahaan</h3>
                     <ul class="space-y-2 text-gray-400">
-                        <li><a href="#" class="hover:text-white transition-colors">Tentang Kami</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Karir</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Press Release</a></li>
+                        <li><a href="index.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="blog&karir.html" class="hover:text-white transition-colors">Karir</a></li>
+                        <li><a href="blog&karir.html" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="pressrelease.html" class="hover:text-white transition-colors">Press Release</a></li>
                     </ul>
                 </div>
                 
