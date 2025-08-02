@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechnoVision Solutions - Company Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .section {
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            color: #3B82F6;
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            color: #3B82F6;
+            border-bottom: 2px solid #3B82F6;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease;
+        }
+        
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .org-box {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            text-align: center;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+        
+        .org-box:hover {
+            border-color: #3B82F6;
+            transform: scale(1.05);
+        }
+        /* Chat Icon Button */
+#chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #865bcc;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+#chat-icon:hover {
+  background-color: #865bcc;
+  transform: scale(1.1);
+}
+
+/* Chat Box */
+#chat-box {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  max-height: 420px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#chat-box.show {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header */
+.chat-header {
+  background-color: #865bcc;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Close Button */
+.close-btn {
+  cursor: pointer;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+.close-btn:hover {
+  color: #d9d9d9;
+}
+
+/* Chat Body */
+.chat-body {
+  padding: 12px;
+  height: 250px;
+  overflow-y: auto;
+  background: #f6faff;
+  font-size: 14px;
+}
+
+/* Chat Input */
+.chat-input {
+  display: flex;
+  border-top: 1px solid #e0e0e0;
+  background-color: #d5d4e2;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  background: transparent;
+}
+
+.chat-input button {
+  background-color: #865bcc;
+  color: white;
+  padding: 0 16px;
+  border: none;
+  cursor: not-allowed;
+  font-weight: bold;
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <img src="TechnoVision.png" style="width: 25px;" alt="">
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">TechnoVision</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <span class="nav-item active" onclick="showSection('home')">Beranda</span>
+                    <span class="nav-item" onclick="showSection('about')">Tentang Kami</span>
+                    <span class="nav-item" onclick="showSection('vision')">Visi & Misi</span>
+                    <span class="nav-item" onclick="showSection('services')">Layanan</span>
+                    <span class="nav-item" onclick="showSection('awards')">Penghargaan</span>
+                    <span class="nav-item" onclick="showSection('organization')">Organisasi</span>
+                    <span class="nav-item" onclick="showSection('portfolio')">Portofolio</span>
+                    <span class="nav-item" onclick="showSection('contact')">Kontak</span>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+<div id="chat-icon" onclick="toggleChat()">
+    <i class="fas fa-headset text-2xl"></i>
+  </div>
+
+  <!-- Chat Box -->
+  <div id="chat-box">
+    <div class="chat-header">
+      Customer Services
+      <span class="close-btn" onclick="toggleChat()">✖</span>
+    </div>
+    <div class="chat-body">
+      <p><strong>CS Fajar:</strong> Selamat Datang di Website TechnoVision! Ada yang perlu saya bantu?</p>
+      <!-- Simulated chat -->
+    </div>
+    <div class="chat-input">
+      <input type="text" placeholder="Ketik pesan..." disabled>
+      <button disabled>Kirim</button>
+    </div>
+  </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed top-16 left-0 w-full bg-white shadow-lg z-40 hidden">
+        <div class="flex flex-col space-y-4 p-4">
+            <span class="nav-item" onclick="showSection('home'); toggleMobileMenu()">Beranda</span>
+            <span class="nav-item" onclick="showSection('about'); toggleMobileMenu()">Tentang Kami</span>
+            <span class="nav-item" onclick="showSection('vision'); toggleMobileMenu()">Visi & Misi</span>
+            <span class="nav-item" onclick="showSection('services'); toggleMobileMenu()">Layanan</span>
+            <span class="nav-item" onclick="showSection('awards'); toggleMobileMenu()">Penghargaan</span>
+            <span class="nav-item" onclick="showSection('organization'); toggleMobileMenu()">Organisasi</span>
+            <span class="nav-item" onclick="showSection('portfolio'); toggleMobileMenu()">Portofolio</span>
+            <span class="nav-item" onclick="showSection('contact'); toggleMobileMenu()">Kontak</span>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section active gradient-bg flex items-center justify-center text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="floating-animation mb-8">
+                <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <img src="TechnoVision.png" style="width: 90px;" alt="">
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">TechnoVision</h1>
+            <p class="text-3xl md:text-5xl font-bold mb-6 fade-in">Solutions</p>
+            <p class="text-xl md:text-2xl mb-8 fade-in">Inovasi Teknologi untuk Masa Depan yang Lebih Baik</p>
+            <p class="text-lg mb-12 max-w-2xl mx-auto fade-in">In a world driven by rapid change, our mission is to stay ahead           by creating technologies that not only keep up with the future, but shape it.</p>
+            <button onclick="showSection('about')" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                Jelajahi Lebih Lanjut
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tentang Kami</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800">Sejarah Perusahaan</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Didirikan pada tahun 2015, TechnoVision Solutions telah menjadi pionir dalam industri teknologi informasi di Indonesia. Kami memulai perjalanan dengan visi sederhana: memberikan solusi teknologi yang dapat mengubah cara bisnis beroperasi.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Selama lebih dari 8 tahun, kami telah melayani lebih dari 500 klien dari berbagai industri, mulai dari startup hingga perusahaan multinasional.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">500+</div>
+                            <div class="text-gray-600">Klien Terlayani</div>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-3xl font-bold text-green-600 mb-2">8+</div>
+                            <div class="text-gray-600">Tahun Pengalaman</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800">Nilai Inti Kami</h3>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-lightbulb text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Inovasi</h4>
+                            <p class="text-gray-600">Selalu mencari solusi kreatif dan teknologi terdepan untuk setiap tantangan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-handshake text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Integritas</h4>
+                            <p class="text-gray-600">Berkomitmen pada transparansi dan kejujuran dalam setiap aspek bisnis.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Kolaborasi</h4>
+                            <p class="text-gray-600">Membangun kemitraan jangka panjang dengan klien dan tim internal.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-star text-red-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Keunggulan</h4>
+                            <p class="text-gray-600">Berkomitmen memberikan hasil terbaik dalam setiap proyek yang dikerjakan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision" class="section py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Visi & Misi</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-eye text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">Visi</h3>
+                    <p class="text-gray-600 text-center leading-relaxed text-lg">
+                        Menjadi perusahaan teknologi terdepan di Asia Tenggara yang menghadirkan solusi inovatif untuk transformasi digital berkelanjutan, menciptakan dampak positif bagi masyarakat dan lingkungan.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-star text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">Misi</h3>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Mengembangkan solusi teknologi yang mudah diakses dan berdampak positif</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Membangun kemitraan strategis untuk pertumbuhan berkelanjutan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Menciptakan lingkungan kerja yang inovatif dan inklusif</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Berkontribusi pada pembangunan ekosistem teknologi Indonesia</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Layanan Kami</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kami menyediakan berbagai solusi teknologi komprehensif untuk mendukung transformasi digital perusahaan Anda</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Pengembangan Software</h3>
+                    <p class="text-gray-600 mb-4">Solusi software custom yang disesuaikan dengan kebutuhan bisnis spesifik Anda.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Web Application</li>
+                        <li>• Mobile Application</li>
+                        <li>• Desktop Software</li>
+                        <li>• API Development</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cloud text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Cloud Solutions</h3>
+                    <p class="text-gray-600 mb-4">Migrasi dan optimalisasi infrastruktur cloud untuk efisiensi maksimal.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Cloud Migration</li>
+                        <li>• Infrastructure Management</li>
+                        <li>• DevOps Implementation</li>
+                        <li>• Security & Monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Data Analytics</h3>
+                    <p class="text-gray-600 mb-4">Transformasi data menjadi insight bisnis yang actionable dan strategis.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Business Intelligence</li>
+                        <li>• Data Visualization</li>
+                        <li>• Predictive Analytics</li>
+                        <li>• Machine Learning</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Cybersecurity</h3>
+                    <p class="text-gray-600 mb-4">Perlindungan komprehensif untuk aset digital dan data perusahaan.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Security Assessment</li>
+                        <li>• Penetration Testing</li>
+                        <li>• Security Training</li>
+                        <li>• Incident Response</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">IT Consulting</h3>
+                    <p class="text-gray-600 mb-4">Konsultasi strategis untuk optimalisasi infrastruktur IT perusahaan.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• IT Strategy Planning</li>
+                        <li>• Digital Transformation</li>
+                        <li>• Process Optimization</li>
+                        <li>• Technology Roadmap</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Technical Support</h3>
+                    <p class="text-gray-600 mb-4">Dukungan teknis 24/7 untuk memastikan sistem berjalan optimal.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 24/7 Monitoring</li>
+                        <li>• Help Desk Support</li>
+                        <li>• System Maintenance</li>
+                        <li>• Performance Tuning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="section py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Penghargaan & Sertifikasi</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Pengakuan atas dedikasi dan kualitas layanan yang kami berikan</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-trophy text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Best IT Solution Provider</h3>
+                    <p class="text-sm text-gray-600 mb-1">Indonesia Technology Awards</p>
+                    <p class="text-sm text-blue-600 font-medium">2023</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-certificate text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">ISO 27001:2013</h3>
+                    <p class="text-sm text-gray-600 mb-1">Information Security Management</p>
+                    <p class="text-sm text-blue-600 font-medium">2022</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-medal text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Top 10 Startup Indonesia</h3>
+                    <p class="text-sm text-gray-600 mb-1">Startup Indonesia Awards</p>
+                    <p class="text-sm text-blue-600 font-medium">2021</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-award text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">AWS Advanced Partner</h3>
+                    <p class="text-sm text-gray-600 mb-1">Amazon Web Services</p>
+                    <p class="text-sm text-blue-600 font-medium">2023</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-star text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Microsoft Gold Partner</h3>
+                    <p class="text-sm text-gray-600 mb-1">Microsoft Corporation</p>
+                    <p class="text-sm text-blue-600 font-medium">2022</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-shield-alt text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">ISO 9001:2015</h3>
+                    <p class="text-sm text-gray-600 mb-1">Quality Management System</p>
+                    <p class="text-sm text-blue-600 font-medium">2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organization Section -->
+    <section id="organization" class="section py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Struktur Organisasi</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Tim profesional yang berpengalaman dan berdedikasi</p>
+            </div>
+            
+            <div class="org-chart">
+                <!-- Level 1 - CEO -->
+                <div class="org-level">
+                    <div class="org-box bg-blue-50 border-blue-200">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <i class="fas fa-user-tie text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Kodrat Ratu Alamsyah</h4>
+                        <p class="text-sm text-gray-600">CEO</p>
+                        <p class="text-xs text-gray-500 mt-1">15+ tahun pengalaman</p>
+                    </div>
+                </div>
+                
+                <!-- Level 2 - Directors -->
+                <div class="org-level">
+                    <div class="org-box bg-green-50 border-green-200">
+                        <div class="w-14 h-14 bg-green-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <i class="fas fa-code text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Muhamad Ichsan Apr.</h4>
+                        <p class="text-sm text-gray-600">CTO</p>
+                        <p class="text-xs text-gray-500 mt-1">12+ tahun pengalaman</p>
+                    </div>
+                    
+                    <div class="org-box bg-purple-50 border-purple-200">
+                        <div class="w-14 h-14 bg-purple-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Galih Chandi Zahran</h4>
+                        <p class="text-sm text-gray-600">COO</p>
+                        <p class="text-xs text-gray-500 mt-1">10+ tahun pengalaman</p>
+                    </div>
+                    
+                    <div class="org-box bg-yellow-50 border-yellow-200">
+                        <div class="w-14 h-14 bg-yellow-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <i class="fas fa-calculator text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Aqila Fasha Ramadhan</h4>
+                        <p class="text-sm text-gray-600">CFO</p>
+                        <p class="text-xs text-gray-500 mt-1">8+ tahun pengalaman</p>
+                    </div>
+                </div>
+                
+                <!-- Level 3 - Managers -->
+                <div class="org-level">
+                    <div class="org-box">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-phone text-white text-sm"></i>
+                        </div>
+                        <h5 class="font-medium text-gray-800 text-sm">Nazhir Putra Taqy</h5>
+                        <p class="text-xs text-gray-600">CMO</p>
+                    </div>
+                    
+                    <div class="org-box">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-headset text-white text-sm"></i>
+                        </div>
+                        <h5 class="font-medium text-gray-800 text-sm">Fajar Firdaus</h5>
+                        <p class="text-xs text-gray-600">HRD</p>
+                    </div>
+                    
+                    <div class="org-box">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-handshake text-white text-sm"></i>
+                        </div>
+                        <h5 class="font-medium text-gray-800 text-sm">Rizki Fadillah</h5>
+                        <p class="text-xs text-gray-600">IO</p>
+                    </div>
+                    
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Portofolio & Klien Kami</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Proyek-proyek sukses yang telah kami kerjakan bersama klien terpercaya</p>
+            </div>
+            
+            <!-- Portfolio Projects -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-800 mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 text-sm mb-3">Platform e-commerce terintegrasi dengan sistem inventory dan payment gateway untuk PT Retail Nusantara</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-600 text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded">Node.js</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-600 text-xs rounded">MongoDB</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Completed: Januari 2023</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-hospital text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-800 mb-2">Hospital Management System</h3>
+                        <p class="text-gray-600 text-sm mb-3">Sistem manajemen rumah sakit lengkap dengan modul pasien, dokter, dan billing untuk RS Sehat Sentosa</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-600 text-xs rounded">Laravel</span>
+                            <span class="px-2 py-1 bg-red-100 text-red-600 text-xs rounded">MySQL</span>
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-600 text-xs rounded">Vue.js</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Completed: Maret 2023</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-800 mb-2">Learning Management System</h3>
+                        <p class="text-gray-600 text-sm mb-3">Platform pembelajaran online dengan fitur video conference dan assessment untuk Universitas Digital Indonesia</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-600 text-xs rounded">Django</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-600 text-xs rounded">PostgreSQL</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded">WebRTC</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Completed: Mei 2023</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Client Logos -->
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-8">Klien Terpercaya</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">Bank ABC</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">PT Telkom</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">Gojek</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">Tokopedia</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">Bkp Company</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md card-hover">
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="text-gray-600 font-semibold">Grab</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">500+</div>
+                    <div class="text-gray-600">Proyek Selesai</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold text-green-600 mb-2">98%</div>
+                    <div class="text-gray-600">Tingkat Kepuasan</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">150+</div>
+                    <div class="text-gray-600">Klien Aktif</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold text-red-600 mb-2">24/7</div>
+                    <div class="text-gray-600">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Hubungi Kami</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Siap membantu transformasi digital perusahaan Anda. Mari berdiskusi tentang kebutuhan teknologi Anda</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Alamat Kantor</h3>
+                            <p class="text-gray-600">Jl. Raya Citayam No.13, RT.05/RW.07,<br>Bojonggede 16921, Indonesia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Telepon</h3>
+                            <p class="text-gray-600">+62 851 6556 9073<br>+62 856 9722 5197</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Email</h3>
+                            <p class="text-gray-600">info@technovision.co.id<br>bkp.company@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Jam Operasional</h3>
+                            <p class="text-gray-600">Senin - Jumat: 08:00 - 17:00<br>Sabtu: 08:00 - 12:00</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-4">Ikuti Kami</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center text-white hover:bg-blue-900 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/bkp.company_ofc/" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- QR Code -->
+                    <div class="bg-gray-100 p-6 rounded-2xl text-center">
+                        <h3 class="font-semibold text-gray-800 mb-4">Scan untuk Website</h3>
+                        <div class="w-32 h-32 bg-white mx-auto rounded-lg flex items-center justify-center border-2 border-gray-200">
+                            <div class="text-center">
+                                <i class="fas fa-qrcode text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-xs text-gray-500">QR Code</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-3">www.technovision.co.id</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-6">Kirim Pesan</h3>
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+        <div class="flex items-center">
+          <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+          <span class="text-sm text-yellow-800">Harap isi dengan detail dan tidak ada kesalahan dalam form</span>
+        </div>
+      </div>
+
+      <form action="kirim.php" method="POST" class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+            <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan nama lengkap">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="nama@email.com">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Perusahaan</label>
+            <input type="text" name="perusahaan" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nama perusahaan">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Telepon</label>
+            <input type="tel" name="telepon" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="+62 812 3456 7890">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Layanan yang Diminati</label>
+          <select name="layanan" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Pilih layanan</option>
+            <option>Pengembangan Software</option>
+            <option>Cloud Solutions</option>
+            <option>Data Analytics</option>
+            <option>Cybersecurity</option>
+            <option>IT Consulting</option>
+            <option>Technical Support</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Pesan</label>
+          <textarea name="pesan" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ceritakan kebutuhan teknologi perusahaan Anda..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+          Kirim Pesan
+        </button>
+      </form>
+    </div>
+  </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <img src="TechnoVision.png" style="width: 25px;" alt="">
+                        </div>
+                        <span class="text-xl font-bold">TechnoVision</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Inovasi teknologi untuk masa depan yang lebih baik</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://www.instagram.com/bkp.company_ofc/" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Layanan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Pengembangan Software</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cloud Solutions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Data Analytics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cybersecurity</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Perusahaan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press Release</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Jl. Raya Citayam No.13</li>
+                        <li>Jakarta Pusat 10220</li>
+                        <li>+62 851 6556 9073</li>
+                        <li>info@technovision.co.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 TechnoVision Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+    function handleFormSubmit(e) {
+      // kosongin dulu logika JS-nya biar gak blokir form
+    }
+        let currentSection = 'home';
+        
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                setTimeout(() => {
+                    targetSection.classList.add('active');
+                }, 100);
+            }
+            
+            // Update navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find and activate the clicked nav item
+            navItems.forEach(item => {
+                if (item.textContent.toLowerCase().includes(getNavText(sectionId))) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentSection = sectionId;
+        }
+        
+        function getNavText(sectionId) {
+            const navMap = {
+                'home': 'beranda',
+                'about': 'tentang',
+                'vision': 'visi',
+                'services': 'layanan',
+                'awards': 'penghargaan',
+                'organization': 'organisasi',
+                'portfolio': 'portofolio',
+                'contact': 'kontak'
+            };
+            return navMap[sectionId] || sectionId;
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Create success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'bg-green-50 border border-green-200 rounded-lg p-4 mb-6';
+            successDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                    <span class="text-sm text-green-800">Terima kasih! Pesan demo Anda telah diterima. Tim kami akan segera menghubungi Anda.</span>
+                </div>
+            `;
+            
+            // Replace the demo notice with success message
+            const demoNotice = form.querySelector('.bg-yellow-50');
+            if (demoNotice) {
+                demoNotice.replaceWith(successDiv);
+            }
+            
+            // Reset form
+            form.reset();
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+                successDiv.remove();
+                // Restore demo notice
+                const newDemoNotice = document.createElement('div');
+                newDemoNotice.className = 'bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6';
+                newDemoNotice.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        <span class="text-sm text-yellow-800">Form Demo - Pesan tidak akan terkirim secara nyata</span>
+                    </div>
+                `;
+                form.insertBefore(newDemoNotice, form.firstElementChild.nextElementSibling);
+            }, 5000);
+        }
+        
+        // Smooth scrolling and section detection
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                
+                if (scrollPos >= top && scrollPos <= bottom) {
+                    const sectionId = section.id;
+                    if (sectionId !== currentSection) {
+                        showSection(sectionId);
+                    }
+                }
+            });
+        });
+        
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate progress bars when awards section is visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBars = entry.target.querySelectorAll('.progress-bar');
+                        progressBars.forEach(bar => {
+                            const width = bar.getAttribute('data-width') || '90%';
+                            bar.style.width = width;
+                        });
+                    }
+                });
+            });
+            
+            const awardsSection = document.getElementById('awards');
+            if (awardsSection) {
+                observer.observe(awardsSection);
+            }
+        });
+       function toggleChat() {
+  const chatBox = document.getElementById('chat-box');
+  if (chatBox.classList.contains('show')) {
+    chatBox.classList.remove('show');
+    setTimeout(() => {
+      chatBox.style.display = 'none';
+    }, 300);
+  } else {
+    chatBox.style.display = 'flex';
+    setTimeout(() => {
+      chatBox.classList.add('show');
+    }, 10);
+  }
+}
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96725944d5054b1b',t:'MTc1Mzg1MjIxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
